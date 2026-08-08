@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Party Invitation & Survey</title>
+  <style>
+    :root {
+      --red: #b51f2a;
+      --dark-red: #7d111b;
+      --green: #126b45;
+      --gold: #f3c969;
+      --cream: #fffaf0;
+      --white: #ffffff;
+      --text: #2f2925;
+      --muted: #766e67;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,.8) 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 25%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+        linear-gradient(135deg, #8d1721, #b51f2a 45%, #126b45);
+      background-size: 140px 140px, 180px 180px, auto;
+      min-height: 100vh;
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .55;
+      background-image:
+        radial-gradient(circle, #fff 0 2px, transparent 2.5px),
+        radial-gradient(circle, #fff 0 1.5px, transparent 2px);
+      background-size: 90px 90px, 130px 130px;
+      background-position: 10px 15px, 45px 65px;
+      animation: drift 14s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-20px); }
+      to { transform: translateY(40px); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    .card {
+      background: rgba(255,250,240,.97);
+      border: 3px solid var(--gold);
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 58px 28px 48px;
+      text-align: center;
+      color: white;
+      background:
+        linear-gradient(rgba(89,8,16,.35), rgba(89,8,16,.45)),
+        linear-gradient(135deg, #b51f2a, #7d111b);
+    }
+
+    .holly { font-size: 2rem; letter-spacing: 8px; margin-bottom: 10px; }
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      margin: 0;
+      line-height: 1;
+      color: #fff5d6;
+      text-shadow: 0 3px 0 rgba(0,0,0,.15);
+    }
+
+    .hero .subtitle {
+      margin: 20px auto 0;
+      max-width: 650px;
+      font-size: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #5d4310;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      font-size: .9rem;
+    }
+
+    section { padding: 42px 34px; }
+
+    .invitation {
+      text-align: center;
+      border-bottom: 1px dashed #d7b85c;
+    }
+
+    .invitation h2, .survey h2, .thanks h2 {
+      color: var(--dark-red);
+      font-size: 2rem;
+      margin: 0 0 16px;
+    }
+
+    .invitation p {
+      max-width: 700px;
+      margin: 12px auto;
+      line-height: 1.8;
+      font-size: 1.08rem;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 28px auto 0;
+      max-width: 720px;
+    }
+
+    .detail {
+      padding: 18px 12px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #ead89c;
+    }
+
+    .detail strong {
+      display: block;
+      color: var(--green);
+      font-family: Arial, sans-serif;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 7px;
+    }
+
+    .survey {
+      background: #fffdf7;
+    }
+
+    .survey-intro {
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    form { max-width: 700px; margin: auto; }
+
+    .field {
+      margin-bottom: 26px;
+    }
+
+    label, .legend {
+      display: block;
+      font-weight: bold;
+      font-size: 1.02rem;
+      margin-bottom: 9px;
+    }
+
+    .question-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 29px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-family: Arial, sans-serif;
+      font-size: .82rem;
+    }
+
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      border: 2px solid #e5d7ae;
+      border-radius: 13px;
+      padding: 13px 14px;
+      font: inherit;
+      color: var(--text);
+      background: white;
+      outline: none;
+      transition: .2s;
+    }
+
+    textarea { min-height: 105px; resize: vertical; }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(18,107,69,.1);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .option {
+      position: relative;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .option label {
+      display: block;
+      padding: 15px;
+      border: 2px solid #e5d7ae;
+      border-radius: 13px;
+      background: white;
+      cursor: pointer;
+      font-weight: normal;
+      transition: .2s;
+    }
+
+    .option input:checked + label {
+      border-color: var(--green);
+      background: #edf8f1;
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .submit-wrap { text-align: center; margin-top: 34px; }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, var(--green), #0d5235);
+      color: white;
+      font: bold 1rem Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(18,107,69,.25);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(18,107,69,.3);
+    }
+
+    .thanks {
+      display: none;
+      text-align: center;
+      padding: 58px 30px 68px;
+      background: linear-gradient(135deg, #fff8df, #fffdf7);
+    }
+
+    .thanks.show { display: block; }
+
+    .tree { font-size: 4rem; margin-bottom: 10px; }
+
+    .thanks p {
+      max-width: 600px;
+      margin: 10px auto;
+      line-height: 1.8;
+      font-size: 1.08rem;
+    }
+
+    .footer {
+      text-align: center;
+      color: rgba(255,255,255,.9);
+      font-family: Arial, sans-serif;
+      font-size: .82rem;
+      margin-top: 18px;
+    }
+
+    .required { color: var(--red); }
+
+    @media (max-width: 650px) {
+      .page { padding: 12px 10px 40px; }
+      section { padding: 34px 20px; }
+      .details, .options { grid-template-columns: 1fr; }
+      .hero { padding: 45px 20px 38px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <main class="page">
+    <div class="card">
+      <header class="hero">
+        <div class="holly">🎄 ✨ 🎁 ✨ 🎄</div>
+        <h1>Christmas Party</h1>
+        <p class="subtitle">
+          It's the most wonderful time of the year!<br />
+          Let's celebrate the season together with good food, great company,
+          laughter, and Christmas cheer.
+        </p>
+        <span class="badge">YOU'RE INVITED!</span>
+      </header>
+
+      <section class="invitation">
+        <h2>🎅 A Special Christmas Invitation</h2>
+        <p>
+          Dear Family and Friends,
+        </p>
+        <p>
+          Christmas is a time for coming together, sharing blessings,
+          creating memories, and celebrating the people who make life special.
+          We would love to have you and your family join us for our Christmas
+          Party!
+        </p>
+        <p>
+          Before we finalize the plans, please take a few moments to answer
+          our short survey below. Your answers will help us prepare the food,
+          activities, exchange gifts, and everything else for a wonderful
+          celebration.
+        </p>
+
+        <div class="details">
+          <div class="detail">
+            <strong>When</strong>
+            Date & Time
+          </div>
+          <div class="detail">
+            <strong>Where</strong>
+            Venue / Location
+          </div>
+          <div class="detail">
+            <strong>Dress Code</strong>
+            Your Choice — Vote Below!
+          </div>
+        </div>
+      </section>
+
+      <section class="survey">
+        <h2>🎁 Christmas Party Survey</h2>
+        <p class="survey-intro">
+          Please answer all the questions below. Thank you for helping us
+          make this Christmas celebration extra special!
+        </p>
+
+        <form id="partyForm">
+          <div class="field">
+            <label for="name">
+              <span class="question-number">1</span>
+              What is your name? <span class="required">*</span>
+            </label>
+            <input id="name" name="name" type="text" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="field">
+            <label for="theme">
+              <span class="question-number">2</span>
+              What are your clothes / theme suggestions for the party?
+              <span class="required">*</span>
+            </label>
+            <textarea id="theme" name="theme" placeholder="Example: Red & Gold, Christmas Pajamas, Formal Christmas, Green & White..." required></textarea>
+          </div>
+
+          <div class="field">
+            <span class="legend">
+              <span class="question-number">3</span>
+              What do you prefer for the exchange gift?
+              <span class="required">*</span>
+            </span>
+            <div class="options">
+              <div class="option">
+                <input id="food" type="radio" name="gift" value="Food" required />
+                <label for="food">🍪 Food</label>
+              </div>
+              <div class="option">
+                <input id="material" type="radio" name="gift" value="Material Gifts" />
+                <label for="material">🎁 Material Gifts</label>
+              </div>
+              <div class="option">
+                <input id="both" type="radio" name="gift" value="Either or Both is Fine" />
+                <label for="both">🎁🍪 Either or Both is Fine</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="legend">
+              <span class="question-number">4</span>
+              Will you celebrate with us?
+              <span class="required">*</span>
+            </span>
+            <div class="options">
+              <div class="option">
+                <input id="yes" type="radio" name="attendance" value="Yes, we'll be there!" required />
+                <label for="yes">🎉 Yes, we'll be there!</label>
+              </div>
+              <div class="option">
+                <input id="no" type="radio" name="attendance" value="Sorry, we can't make it." />
+                <label for="no">💌 Sorry, we can't make it.</label>
+              </div>
+              <div class="option">
+                <input id="maybe" type="radio" name="attendance" value="Not yet sure" />
+                <label for="maybe">🤔 Not yet sure</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="family">
+              <span class="question-number">5</span>
+              How many are you in your family, including yourself?
+              <span class="required">*</span>
+            </label>
+            <input id="family" name="family" type="number" min="1" max="50" placeholder="Enter total family members, including yourself" required />
+          </div>
+
+          <div class="submit-wrap">
+            <button type="submit">🎄 Submit My Response 🎄</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="thanks" id="thanks">
+        <div class="tree">🎄</div>
+        <h2>Thank You!</h2>
+        <p>
+          Thank you for taking the time to answer our Christmas Party survey.
+          Your response has been received.
+        </p>
+        <p>
+          We can't wait to celebrate, laugh, eat, exchange gifts, and make
+          wonderful memories together!
+        </p>
+        <p><strong>Merry Christmas, everyone! ❤️</strong></p>
+        <p style="font-size:1.35rem; color:#b51f2a;"><strong>See you there! 🎅🎁✨</strong></p>
+      </section>
+    </div>
+
+    <div class="footer">Made with ❤️ for a joyful Christmas celebration</div>
+  </main>
+
+  <script>
+    const form = document.getElementById("partyForm");
+    const thanks = document.getElementById("thanks");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const data = {
+        name: document.getElementById("name").value.trim(),
+        theme: document.getElementById("theme").value.trim(),
+        gift: document.querySelector('input[name="gift"]:checked').value,
+        attendance: document.querySelector('input[name="attendance"]:checked').value,
+        family: Number(document.getElementById("family").value)
+      };
+
+      const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbx3aJ4dH0YmjTmKrlXMxGb8W0vwLifeI9op5bzuwyeQBxbd2fjktemhItbJKaVh0DD70Q/exec";
+
+      const submitButton = form.querySelector("button[type='submit']");
+      const originalButtonText = submitButton.innerHTML;
+      submitButton.disabled = true;
+      submitButton.innerHTML = "Sending response... 🎄";
+
+      try {
+        await fetch(GOOGLE_SHEETS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(data)
+        });
+
+        form.closest(".survey").style.display = "none";
+        thanks.classList.add("show");
+        thanks.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) {
+        console.error("Unable to submit response:", error);
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+        alert("Sorry, we couldn't send your response. Please check your internet connection and try again.");
+      }
+    });
+  </script>
+</body>
+</html>
